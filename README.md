@@ -1,18 +1,28 @@
 # To-Do List App — Flutter Assignment 1
 
-A simple to-do list app built with Flutter. You can add tasks, tick them off,
-open a task to read its full description, and edit it later if you need to.
+A simple to-do list app built with Flutter. You can add todos, tick them off,
+set due dates, and edit or delete them from the detail screen.
 
 ## Features
 
-- Home screen shows every task, newest ones at the top
-- Add a task with a **title** (required) and a **description** (optional)
-- Tap the checkbox to mark a task as done — done tasks get crossed out so you
-  can tell them apart at a glance
-- Tap a task to open a separate details screen with the title and full
-  description
-- Edit an existing task from the details screen (optional feature)
-- Friendly empty state when there's nothing left to do
+**List (`/`)**
+
+- Shows every todo: title, a checkbox, and a due date (when one is set),
+  newest ones at the top
+- Tapping the checkbox marks a todo done or not done — done titles are struck
+  through
+- Tapping a todo opens its detail screen
+- Each row has a delete icon
+- The **+** button opens the detail screen for a new todo
+- Empty state with a short message and an "Add your first todo" button
+
+**Detail (`/todo/new` and `/todo/:id`)**
+
+- Fields: title (required), note (optional), due date (optional, opens a date
+  picker)
+- Save is disabled while the title is empty, and returns you to the list
+- An existing todo also has a Delete button
+- An id that doesn't exist shows "Todo not found"
 
 ## Getting started
 
@@ -41,11 +51,10 @@ lib/
         │   └── in_memory_todo_repository.dart   # holds the list + seed tasks
         └── presentation/
             ├── home_screen.dart
-            ├── todo_detail_screen.dart
+            ├── todo_detail_screen.dart          # add + edit form
             ├── todos_providers.dart             # Riverpod state
             └── widgets/
-                ├── todo_tile.dart               # one row in the list
-                └── todo_form_sheet.dart         # add / edit bottom sheet
+                └── todo_tile.dart               # one row in the list
 ```
 
 This is the same structure we used in the ride demo from class: `app` for the
@@ -54,13 +63,14 @@ into `data` and `presentation`.
 
 ## How the state works
 
-`todosProvider` is a Riverpod `Notifier` that holds the list of tasks. The
-screens watch it, and every change (add, toggle, edit) goes through the
-notifier, which writes to the repository and then updates the state. New tasks
-are inserted at the front of the list so they show up on top.
+`todosProvider` is a Riverpod `Notifier` that holds the list of todos. The
+screens watch it, and every change (create, update, toggle, delete) goes
+through the notifier, which writes to the repository and then updates the
+state. New todos are inserted at the front of the list so they show up on top.
 
-Navigation is handled by GoRouter: `/` is the home screen and tapping a task
-pushes `/todo/:id` for the details screen.
+Navigation is handled by GoRouter: `/` is the home screen, `/todo/new` opens a
+blank detail screen for a new todo, and tapping a todo pushes `/todo/:id` to
+edit it.
 
 ## Optional: making the data survive a reload
 
