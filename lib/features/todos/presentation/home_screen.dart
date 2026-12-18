@@ -1,9 +1,9 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme.dart';
 import 'todos_providers.dart';
-import 'widgets/todo_form_sheet.dart';
 import 'widgets/todo_tile.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -16,14 +16,14 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('My To-Dos')),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => showTodoFormSheet(context),
-        tooltip: 'Add task',
+        onPressed: () => context.push('/todo/new'),
+        tooltip: 'Add todo',
         child: const Icon(Icons.add),
       ),
       body: todos.isEmpty
           ? const _EmptyState()
           : ListView.separated(
-              // bottom padding so the FAB doesn't cover the last task
+              // bottom padding so the FAB doesn't cover the last todo
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.s,
                 AppSpacing.s,
@@ -56,10 +56,11 @@ class _EmptyState extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.m),
           Text('Nothing here yet', style: theme.textTheme.titleMedium),
-          const SizedBox(height: AppSpacing.s),
-          Text(
-            'Tap + to add your first task',
-            style: theme.textTheme.bodyMedium,
+          const SizedBox(height: AppSpacing.l),
+          FilledButton.icon(
+            onPressed: () => context.push('/todo/new'),
+            icon: const Icon(Icons.add),
+            label: const Text('Add your first todo'),
           ),
         ],
       ),
