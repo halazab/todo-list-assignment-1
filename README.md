@@ -110,9 +110,22 @@ save call inside the notifier, and a load call when the repository is created.
 
 ## AI usage policy
 
-I used AI (ChatGPT) while working on this assignment. It helped me with a few
-parts I was stuck on — mostly getting the GoRouter routes right, some Riverpod
-syntax I had forgotten, and the bottom sheet form. The overall structure, the
-screens, and the logic were planned and written by me, and I went through every
-file to make sure I understood it before committing. AI was used as a helper on
-some parts, not to generate the whole project.
+I used AI (ChatGPT) as a helper while working on this assignment, but the app
+was not built by AI. Here is an honest breakdown of how it was used:
+
+**Where AI helped me:** getting unstuck on a few specific parts — the GoRouter
+route setup (for example matching `/todo/new` before `/todo/:id` so "new"
+isn't treated as an id), some Riverpod `Notifier` syntax I had forgotten, and
+wiring up `showDatePicker`. It was also handy as a quick reference when the
+analyzer flagged something I hadn't seen before.
+
+**What I did myself:** I chose the folder structure (the same one from the
+class demo), designed the screens and how they connect, wrote the model,
+repository, providers and all the UI, and decided how each requirement from
+the assignment should be handled. I ran the tests and the builds myself, fixed
+what failed, and went through every file to make sure I understand it — I can
+explain any part of this codebase if asked.
+
+**In short:** the app was planned, written and put together by me, with AI
+used as a helper on some parts rather than as a way to generate the project
+for me.
