@@ -12,7 +12,7 @@ final todosProvider = NotifierProvider<TodosNotifier, List<Todo>>(
   TodosNotifier.new,
 );
 
-/// Single task for the details screen, kept in sync with the list.
+/// Single todo for the detail screen, kept in sync with the list.
 final todoProvider = Provider.family<Todo?, String>((ref, id) {
   final todos = ref.watch(todosProvider);
   for (final todo in todos) {
@@ -27,13 +27,38 @@ class TodosNotifier extends Notifier<List<Todo>> {
   @override
   List<Todo> build() => _repo.all();
 
-  void add({required String title, required String description}) {
+  void create({
+    required String title,
+    required String note,
+    DateTime? dueDate,
+  }) {
     _repo.save(
       Todo(
         // cheap id, good enough for an in-memory list
         id: DateTime.now().microsecondsSinceEpoch.toString(),
         title: title.trim(),
-        description: description.trim(),
+        note: note.trim(),
+        dueDate: dueDate,
+      ),
+    );
+    state = _repo.all();
+  }
+
+  void update(
+    String id, {
+    required String title,
+    required String note,
+    DateTime? dueDate,
+  }) {
+    final todo = _repo.byId(id);
+    if (todo == null) return;
+    _repo.save(
+      Todo(
+        id: id,
+        title: title.trim(),
+        note: note.trim(),
+        done: todo.done,
+        dueDate: dueDate,
       ),
     );
     state = _repo.all();
@@ -42,16 +67,20 @@ class TodosNotifier extends Notifier<List<Todo>> {
   void toggleDone(String id) {
     final todo = _repo.byId(id);
     if (todo == null) return;
-    _repo.save(todo.copyWith(done: !todo.done));
+    _repo.save(
+      Todo(
+        id: id,
+        title: todo.title,
+        note: todo.note,
+        done: !todo.done,
+        dueDate: todo.dueDate,
+      ),
+    );
     state = _repo.all();
   }
 
-  void update(String id, {required String title, required String description}) {
-    final todo = _repo.byId(id);
-    if (todo == null) return;
-    _repo.save(
-      todo.copyWith(title: title.trim(), description: description.trim()),
-    );
+  void delete(String id) {
+    _repo.delete(id);
     state = _repo.all();
   }
 }

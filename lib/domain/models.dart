@@ -2,19 +2,34 @@ class Todo {
   const Todo({
     required this.id,
     required this.title,
-    this.description = '',
+    this.note = '',
     this.done = false,
+    this.dueDate,
   });
 
   final String id;
   final String title;
-  final String description;
+  final String note;
   final bool done;
+  final DateTime? dueDate;
+}
 
-  Todo copyWith({String? title, String? description, bool? done}) => Todo(
-        id: id,
-        title: title ?? this.title,
-        description: description ?? this.description,
-        done: done ?? this.done,
-      );
+const _monthNames = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
+
+extension DueDateFormat on DateTime {
+  /// e.g. Dec 18, 2026
+  String get shortDate => '${_monthNames[month - 1]} $day, $year';
 }

@@ -5,6 +5,8 @@ abstract class TodoRepository {
 
   Todo? byId(String id);
 
-  /// Adds a new task at the top of the list, or updates it if the id exists.
+  /// Adds a new todo at the top of the list, or updates it if the id exists.
   void save(Todo todo);
+
+  void delete(String id);
 }
